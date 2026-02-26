@@ -7,7 +7,7 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: "#5FA1D5",
+        tabBarActiveTintColor: "#BB1624",
         tabBarInactiveTintColor: "#9CA3AF",
         headerShown: false,
         tabBarStyle: {
@@ -55,7 +55,7 @@ export default function TabLayout() {
                 width: 70,
                 height: 70,
                 borderRadius: 35,
-                backgroundColor: "#5FA1D5",
+                backgroundColor: "#BB1624",
                 justifyContent: "center",
                 alignItems: "center",
                 borderWidth: 5,

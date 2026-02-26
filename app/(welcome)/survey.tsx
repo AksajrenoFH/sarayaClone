@@ -1,13 +1,13 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-    Image,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -124,6 +124,7 @@ export default function SurveyScreen() {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Record<string, any>>({});
+  const { username } = useLocalSearchParams();
 
   const currentData = SURVEY_DATA[step];
 
@@ -131,7 +132,10 @@ export default function SurveyScreen() {
     if (step < SURVEY_DATA.length - 1) {
       setStep(step + 1);
     } else {
-      router.push("/(welcome)/congrats");
+      router.push({
+        pathname: "/(welcome)/congrats",
+        params: { username: username },
+      });
     }
   };
 

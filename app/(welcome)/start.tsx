@@ -49,7 +49,12 @@ export default function start() {
           kebutuhan kamu!
         </Text>
         <TouchableOpacity
-          onPress={() => router.push("/(welcome)/survey")}
+          onPress={() =>
+            router.push({
+              pathname: "/(welcome)/survey",
+              params: { username: username },
+            })
+          }
           style={{
             backgroundColor: "#BB1A1A",
             width: "90%",

@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import { Dimensions, Text, TouchableOpacity, View } from "react-native";
 
@@ -8,6 +8,7 @@ const { height } = Dimensions.get("window");
 
 export default function congrats() {
   const router = useRouter();
+  const { username } = useLocalSearchParams();
 
   return (
     <LinearGradient
@@ -81,7 +82,12 @@ export default function congrats() {
 
             <TouchableOpacity
               activeOpacity={0.8}
-              onPress={() => router.replace("/(tabs)")}
+              onPress={() =>
+                router.replace({
+                  pathname: "/(tabs)",
+                  params: { username: username },
+                })
+              }
               style={{
                 backgroundColor: "#BB1A1A",
                 paddingVertical: 16,

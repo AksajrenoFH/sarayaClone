@@ -30,7 +30,7 @@ export default function Index() {
               Selamat datang,
             </Text>
             <Text style={{ fontSize: 20, color: "#7a7a7a" }}>
-              {username || "Gloria"}!
+              {username || "Udin"}!
             </Text>
           </View>
           <View style={{ flexDirection: "row", gap: 15 }}>
@@ -208,6 +208,7 @@ export default function Index() {
               shadowOpacity: 0.1,
               shadowRadius: 5,
             }}
+            onPress={() => router.push("/chatElve")}
           >
             <View
               style={{
@@ -314,7 +315,7 @@ export default function Index() {
       </ScrollView>
 
       {/* POPUP STREAK BELAJAR */}
-      <Modal visible={showStreak} transparent={true} animationType="fade">
+      <Modal visible={showStreak} transparent={true} animationType="slide">
         <View
           style={{
             flex: 1,
